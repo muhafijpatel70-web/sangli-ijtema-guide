@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
   <title>Sangli Ijtema Guide 2027 — Offline Navigation App</title>
   <meta name="description" content="Download Sangli Ijtema Guide 2027 Android App — 100% Offline Map, 1,693 Khittas Search, Tent & Vehicle Saver, Live Qibla Compass & Friend Finder. 15–18 Jan 2027, Dhavadwadi, Jath." />
   <meta name="theme-color" content="#0E3A26" />
@@ -21,6 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: light only;
       --bg: #F6F5F0;
       --surface: #FFFFFF;
       --surface-soft: #F0EFE9;
@@ -30,12 +33,12 @@
       --line: rgba(20, 24, 22, 0.09);
       --line-strong: rgba(20, 24, 22, 0.16);
       --brand: #0E3A26;
-      --brand-2: #154E34;
+      --brand-2: #165B3C;
       --brand-soft: #E9F2ED;
       --brand-tint: rgba(14, 58, 38, 0.06);
       --gold: #9A6B2F;
       --gold-soft: #FBF7EE;
-      --gold-line: rgba(154, 107, 47, 0.28);
+      --gold-line: rgba(154, 107, 47, 0.30);
       --wa: #1F8A4C;
       --radius-xl: 24px;
       --radius-lg: 18px;
@@ -54,6 +57,7 @@
     }
 
     html {
+      color-scheme: light only;
       scroll-behavior: smooth;
       text-size-adjust: 100%;
     }
@@ -82,7 +86,7 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(246, 245, 240, 0.86);
+      background: rgba(246, 245, 240, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
@@ -90,22 +94,23 @@
     .topbar-inner {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
+      flex: 1;
     }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: var(--brand);
       color: #F6F5F0;
       display: grid;
@@ -114,37 +119,44 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
     .brand-name {
-      font-weight: 700;
-      font-size: 14.5px;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.15;
       letter-spacing: -0.02em;
       color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+    @media (min-width: 480px) {
+      .topbar-inner { padding: 10px 16px; gap: 10px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .brand-name { font-size: 14.5px; white-space: nowrap; }
     }
 
     .lang-switch {
       display: inline-flex;
-      background: rgba(20, 24, 22, 0.055);
+      background: rgba(20, 24, 22, 0.06);
       padding: 3px;
-      border-radius: 11px;
+      border-radius: 10px;
       gap: 2px;
       flex-shrink: 0;
     }
     .lang-btn {
-      padding: 6px 9px;
-      border-radius: 8px;
-      font-size: 11.5px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--ink-2);
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.18s var(--ease), color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+    }
+    @media (min-width: 480px) {
+      .lang-btn { padding: 6px 9px; font-size: 11.5px; }
     }
     .lang-btn.active {
       background: var(--surface);
       color: var(--brand);
       font-weight: 700;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
 
     /* ── Hero ───────────────────────────────────────────── */
@@ -187,7 +199,7 @@
       height: 7px;
       border-radius: 50%;
       background: #1B8A50;
-      box-shadow: 0 0 0 3px rgba(27, 138, 80, 0.18);
+      box-shadow: 0 0 0 3px rgba(27, 138, 80, 0.22);
       flex-shrink: 0;
     }
 
@@ -212,7 +224,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     @media (min-width: 520px) {
       .cta-stack {
@@ -229,12 +241,13 @@
       min-height: 54px;
       padding: 14px 24px;
       border-radius: 15px;
-      background: var(--brand);
+      background: linear-gradient(180deg, #165A3B 0%, #0E3A26 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #FFFFFF;
       font-weight: 700;
       font-size: 15.5px;
       letter-spacing: -0.01em;
-      box-shadow: 0 10px 24px -8px rgba(14, 58, 38, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 24px -8px rgba(14, 58, 38, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       transition: transform 0.18s var(--ease), background 0.18s var(--ease), box-shadow 0.18s var(--ease);
     }
     .btn-primary:hover {
@@ -242,9 +255,7 @@
       transform: translateY(-1px);
       box-shadow: 0 14px 28px -8px rgba(14, 58, 38, 0.62);
     }
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
+    .btn-primary:active { transform: scale(0.98); }
 
     .btn-secondary {
       display: inline-flex;
@@ -271,22 +282,31 @@
 
     .quick-links {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      gap: 10px 16px;
+      gap: 8px;
       margin-bottom: 18px;
       font-size: 13px;
       font-weight: 700;
     }
+    @media (min-width: 520px) {
+      .quick-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 10px 18px;
+      }
+    }
     .quick-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 7px;
       color: var(--brand);
-      padding: 6px 11px;
-      border-radius: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
       background: var(--brand-soft);
-      border: 1px solid rgba(14, 58, 38, 0.12);
+      border: 1px solid rgba(14, 58, 38, 0.18);
       transition: background 0.16s var(--ease), transform 0.16s var(--ease);
     }
     .quick-link:hover { background: #DCEBE3; transform: translateY(-1px); }
@@ -294,7 +314,8 @@
       background: transparent;
       border-color: transparent;
       color: var(--muted);
-      padding: 6px 2px;
+      padding: 4px 2px;
+      font-size: 12.5px;
       font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 3px;
@@ -304,10 +325,14 @@
     .meta-row {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 8px 16px;
       font-size: 12.5px;
       color: var(--muted);
       font-weight: 500;
+    }
+    @media (min-width: 520px) {
+      .meta-row { justify-content: flex-start; }
     }
     .meta-item {
       display: inline-flex;
@@ -316,7 +341,46 @@
     }
     .meta-item svg { color: var(--brand); flex-shrink: 0; }
 
+    /* ── Live Download Counter Pill ─────────────────────── */
+    .dl-count-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    @media (min-width: 520px) {
+      .dl-count-wrap { justify-content: flex-start; }
+    }
+    .dl-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      border: 1px solid rgba(14, 58, 38, 0.18);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .dl-count-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #1B8A50;
+      box-shadow: 0 0 0 3px rgba(27, 138, 80, 0.18);
+      flex-shrink: 0;
+    }
+    #dlCountNum {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+
     /* ── Realistic Minimal Phone Preview ────────────────── */
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
     .preview-card {
       width: 100%;
       max-width: 360px;
@@ -326,23 +390,28 @@
       border: 1px solid var(--line-strong);
       box-shadow: var(--shadow-lg);
     }
+    .preview-card.is-fallback {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      overflow: visible;
+      max-width: 100%;
+    }
     .preview-img {
       display: block;
       width: 100%;
       height: auto;
     }
 
-    .phone-stage {
-      display: flex;
-      justify-content: center;
-    }
     .phone-frame {
       width: 100%;
       max-width: 318px;
+      margin: 0 auto;
       background: #141917;
       border-radius: 36px;
       padding: 10px;
-      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
       position: relative;
     }
     .phone-screen {
@@ -403,7 +472,7 @@
       padding: 3px 6px;
       letter-spacing: 0.01em;
     }
-    .mb-qibla { top: 10px; left: 50%; transform: translateX(-50%); background: #0E3A26; color: #fff; }
+    .mb-qibla { top: 10px; left: 50%; transform: translateX(-50%); background: #0E3A26; color: #fff; white-space: nowrap; }
     .mb-k1 { top: 44px; left: 16px; width: 92px; height: 48px; background: #DCE8F4; border: 1px solid #9EB8D4; color: #1E3A5F; }
     .mb-k2 { top: 44px; right: 16px; width: 104px; height: 48px; background: #F5E7C6; border: 1px solid #D9B774; color: #6B4A12; }
     .mb-k3 { bottom: 16px; left: 16px; width: 112px; height: 44px; background: #DDF0E3; border: 1px solid #96C9A8; color: #14492B; }
@@ -447,15 +516,19 @@
       overflow: hidden;
     }
     .stat-cell {
-      padding: 16px 10px;
+      padding: 15px 8px;
       text-align: center;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
     }
     .stat-cell:not(:last-child)::after {
       content: "";
       position: absolute;
-      top: 22%;
-      bottom: 22%;
+      top: 20%;
+      bottom: 20%;
       inset-inline-end: 0;
       width: 1px;
       background: var(--line);
@@ -469,17 +542,57 @@
       line-height: 1.15;
     }
     .stat-lbl {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
       font-weight: 600;
-      margin-top: 3px;
+      line-height: 1.28;
+      margin-top: 4px;
+    }
+
+    /* ── 12–14 Jan Update Notice Banner ─────────────────── */
+    .update-wrap {
+      max-width: 1020px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+    .update-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-line);
+      border-inline-start: 4px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .update-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(154, 107, 47, 0.14);
+      color: #6B4717;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .update-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #6B4717;
+      margin-bottom: 2px;
+    }
+    .update-desc {
+      font-size: 13px;
+      color: #3D2B12;
+      line-height: 1.5;
     }
 
     /* ── Sections ───────────────────────────────────────── */
     .container {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 36px 16px 24px;
+      padding: 32px 16px 24px;
     }
     .sec-head {
       margin-bottom: 18px;
@@ -763,10 +876,10 @@
       right: 12px;
       bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       z-index: 70;
-      background: rgba(20, 25, 23, 0.94);
+      background: rgba(20, 25, 23, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 18px;
       padding: 10px 12px;
       display: flex;
@@ -795,7 +908,7 @@
       text-overflow: ellipsis;
     }
     .dock-sub {
-      color: rgba(255, 255, 255, 0.7);
+      color: rgba(255, 255, 255, 0.72);
       font-size: 11px;
       font-weight: 500;
     }
@@ -858,7 +971,7 @@
     <div class="topbar-inner">
       <a href="#" class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <img src="assets/app-icon.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <img src="assets/app-icon.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:9px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
           <svg style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2a7 7 0 0 0 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/>
             <circle cx="12" cy="9" r="2.5"/>
@@ -910,7 +1023,7 @@
 
         <div class="quick-links">
           <a id="demoVideoLink" href="#" target="_blank" rel="noopener" class="quick-link">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             <span data-i18n="demoBtn">Watch 1-Min Demo</span>
           </a>
           <a id="backupDownloadLink" href="#" target="_blank" rel="noopener" class="quick-link subtle">
@@ -932,16 +1045,25 @@
             <span data-i18n="t3">Android 8.0+</span>
           </span>
         </div>
+
+        <!-- Live Download Counter (auto-hides safely if API is busy) -->
+        <div class="dl-count-wrap">
+          <div class="dl-count-pill" id="dlCountPill" style="display:none;">
+            <span class="dl-count-dot"></span>
+            <span id="dlCountNum" dir="ltr"></span>
+            <span data-i18n="dlLabel">App Downloads</span>
+          </div>
+        </div>
       </div>
 
-      <!-- App Preview Artwork (with fallback mockup if asset missing) -->
+      <!-- App Preview Artwork -->
       <div class="phone-stage">
-        <div class="preview-card">
+        <div class="preview-card" id="previewCard">
           <img
             src="assets/app-preview.png"
             alt="Sangli Ijtema Guide 2027 App Preview"
             class="preview-img"
-            onerror="this.style.display='none'; document.getElementById('phoneFallback').style.display='block';"
+            onerror="this.style.display='none'; document.getElementById('previewCard').classList.add('is-fallback'); document.getElementById('phoneFallback').style.display='block';"
           />
           <div id="phoneFallback" style="display:none;">
             <div class="phone-frame" aria-hidden="true">
@@ -995,6 +1117,22 @@
     </div>
   </section>
 
+  <!-- 12–14 Jan Pre-Travel Update Notice -->
+  <section class="update-wrap reveal">
+    <div class="update-banner">
+      <div class="update-icon" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+      </div>
+      <div>
+        <div class="update-title" data-i18n="updTitle">Before You Travel (12–14 Jan)</div>
+        <p class="update-desc" data-i18n="updDesc">Check this page once for any latest app update and open the app with internet ON to sync final ground routes before leaving home.</p>
+      </div>
+    </div>
+  </section>
+
   <main class="container">
     <div class="sec-head reveal">
       <div class="sec-eyebrow" data-i18n="featEyebrow">Built for the ground</div>
@@ -1008,7 +1146,7 @@
         </div>
         <div>
           <h3 data-i18n="f1Title">Exact Offline Map &amp; Khitta Search</h3>
-          <p data-i18n="f1Desc">Search any Khitta number (1 to 1,694), all 23 District Offices, Tashkil, Ulma, Karnataka, Goa, Gujarat, Nagpur, Amravati &amp; Wazu Khana offline.</p>
+          <p data-i18n="f1Desc">Search any Khitta number (1 to 1,693), all 23 District Offices, Tashkil, Ulma, Karnataka, Goa, Gujarat, Nagpur, Amravati &amp; Wazu Khana offline.</p>
         </div>
       </article>
 
@@ -1144,7 +1282,7 @@
     <p style="margin-top: 4px;" data-i18n="footNote">Independent community utility • 100% Offline • Zero Ads • Zero Tracking</p>
   </footer>
 
-  <!-- Sticky Mobile Download Dock (appears smoothly when hero button scrolls out) -->
+  <!-- Sticky Mobile Download Dock -->
   <div class="mobile-dock" id="mobileDock">
     <div class="dock-text">
       <div class="dock-title" data-i18n="brandTitle">Sangli Ijtema Guide</div>
@@ -1158,12 +1296,10 @@
   </div>
 
   <script>
-    // Sirf yahin saare links update karne hain:
     const SITE_CONFIG = {
+      repo: "muhafijpatel70-web/sangli-ijtema-guide",
       apkUrl: "https://github.com/muhafijpatel70-web/sangli-ijtema-guide/releases/latest/download/IjtemaConnect.apk",
-      // Telegram channel banane ke baad neeche apna t.me link daal sakte hain:
       backupApkUrl: "https://github.com/muhafijpatel70-web/sangli-ijtema-guide/releases/latest",
-      // Demo Reel upload hone ke baad neeche apna exact Reel link daal sakte hain:
       demoVideoUrl: "https://www.instagram.com/life_of_muhafiz",
       linkedin: "https://www.linkedin.com/in/muhafiz-patel",
       instagram: "https://www.instagram.com/life_of_muhafiz",
@@ -1179,7 +1315,7 @@
     document.getElementById("emailLink").href = "mailto:" + SITE_CONFIG.email + "?subject=Sangli%20Ijtema%20App%20%2F%20Inquiry";
 
     const waText = encodeURIComponent(
-      "Assalamu Alaikum! Sangli Ijtema (15–18 Jan 2027, Dhavadwadi) ke liye 100% Offline Navigation App download karein — Khitta Search (1–1694), Tent & Parking Saver, Live Qibla aur Friend Finder bina internet:\n" + window.location.href
+      "Assalamu Alaikum! Sangli Ijtema (15–18 Jan 2027, Dhavadwadi) ke liye 100% Offline Navigation App download karein — Khitta Search (1–1693), Tent & Parking Saver, Live Qibla aur Friend Finder bina internet:\n" + window.location.href
     );
     document.getElementById("waShareBtn").href = "https://wa.me/?text=" + waText;
 
@@ -1191,7 +1327,6 @@
       toastTimer = setTimeout(() => t.classList.remove("show"), 4200);
     }
 
-    // Sticky mobile dock observer
     const heroCta = document.getElementById("heroCta");
     const mobileDock = document.getElementById("mobileDock");
     if ("IntersectionObserver" in window && heroCta && mobileDock) {
@@ -1213,6 +1348,55 @@
       document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
     }
 
+    // Live GitHub Releases APK Download Counter (15-min cache, safe auto-hide)
+    (function loadDownloadCount() {
+      const cacheKey = "ijtema_dl_stats_v1";
+      const cacheMs = 15 * 60 * 1000;
+      const minShow = 1;
+      const pill = document.getElementById("dlCountPill");
+      const numEl = document.getElementById("dlCountNum");
+      if (!pill || !numEl) return;
+
+      function showCount(count) {
+        if (typeof count === "number" && count >= minShow) {
+          numEl.textContent = count.toLocaleString("en-IN") + (count >= 100 ? "+" : "");
+          pill.style.display = "inline-flex";
+        }
+      }
+
+      let cached = null;
+      try {
+        cached = JSON.parse(localStorage.getItem(cacheKey));
+        if (cached && Date.now() - cached.ts < cacheMs) {
+          showCount(cached.count);
+          return;
+        }
+      } catch (e) {}
+
+      fetch("https://api.github.com/repos/" + SITE_CONFIG.repo + "/releases?per_page=100")
+        .then(function (res) {
+          if (!res.ok) throw new Error("Rate limit");
+          return res.json();
+        })
+        .then(function (releases) {
+          if (!Array.isArray(releases)) return;
+          const total = releases.reduce(function (sum, rel) {
+            const assets = Array.isArray(rel.assets) ? rel.assets : [];
+            return sum + assets.reduce(function (aSum, a) {
+              const name = (a.name || "").toLowerCase();
+              return name.endsWith(".apk") ? aSum + (a.download_count || 0) : aSum;
+            }, 0);
+          }, 0);
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify({ count: total, ts: Date.now() }));
+          } catch (e) {}
+          showCount(total);
+        })
+        .catch(function () {
+          if (cached && cached.count) showCount(cached.count);
+        });
+    })();
+
     const i18n = {
       en: {
         brandTitle: "Sangli Ijtema Guide",
@@ -1226,13 +1410,16 @@
         t1: "100% Offline Map",
         t2: "Free Khidmat • No Ads",
         t3: "Android 8.0+",
+        dlLabel: "App Downloads",
         st1: "Mapped Khittas",
         st2: "District Offices",
         st3: "Languages + Voice",
+        updTitle: "Before You Travel (12–14 Jan)",
+        updDesc: "Check this page once for any latest app update and open the app with internet ON to sync final ground routes before leaving home.",
         featEyebrow: "Built for the ground",
         featTitle: "Everything you need, without mobile network",
         f1Title: "Exact Offline Map & Khitta Search",
-        f1Desc: "Search any Khitta number (1 to 1,694), all 23 District Offices, Tashkil, Ulma, Karnataka, Goa, Gujarat, Nagpur, Amravati & Wazu Khana offline.",
+        f1Desc: "Search any Khitta number (1 to 1,693), all 23 District Offices, Tashkil, Ulma, Karnataka, Goa, Gujarat, Nagpur, Amravati & Wazu Khana offline.",
         f2Title: "Save My Tent & My Vehicle",
         f2Desc: "Save your Tent and your parked Bike or Car separately in 1 tap. Guides you back accurately even if parking is 5 km away from the main ground.",
         f3Title: "Walk Mode & Smart Gate Drive",
@@ -1275,13 +1462,16 @@
         t1: "100% ऑफलाइन नक्शा",
         t2: "बिल्कुल फ्री • कोई एड नहीं",
         t3: "Android 8.0+",
+        dlLabel: "ऐप डाउनलोड",
         st1: "मैप किए गए खित्ते",
         st2: "ज़िला ऑफिस",
         st3: "भाषाएं + वॉइस",
+        updTitle: "सफर से पहले ज़रूरी सूचना (12–14 जनवरी)",
+        updDesc: "सफर से पहले एक बार इस पेज पर नया अपडेट चेक करें और इंटरनेट चालू करके ऐप खोल लें, ताकि ग्राउंड का ताज़ा नक्शा और रास्ते सेव हो जाएं।",
         featEyebrow: "ग्राउंड के लिए खास",
         featTitle: "बिना मोबाइल नेटवर्क के हर ज़रूरी सुविधा",
         f1Title: "सटीक ऑफलाइन नक्शा और खित्ता सर्च",
-        f1Desc: "1 से 1,694 तक कोई भी खित्ता नंबर, 23 ज़िला ऑफिस, तश्कील, उलमा, कर्नाटक, गोवा, गुजरात और वज़ू खाना बिना इंटरनेट खोजें।",
+        f1Desc: "1 से 1,693 तक कोई भी खित्ता नंबर, 23 ज़िला ऑफिस, तश्कील, उलमा, कर्नाटक, गोवा, गुजरात और वज़ू खाना बिना इंटरनेट खोजें।",
         f2Title: "मेरा टेंट और मेरी गाड़ी (पार्किंग) सेवर",
         f2Desc: "अपना टेंट और पार्किंग में खड़ी गाड़ी अलग-अलग 1 टैप में सेव करें। 5 किमी दूर पार्किंग तक भी सीधा रास्ता मिलेगा।",
         f3Title: "पैदल (Walk) और स्मार्ट गेट ड्राइव मोड",
@@ -1324,13 +1514,16 @@
         t1: "100% ऑफलाइन नकाशा",
         t2: "मोफत सेवा • जाहिराती नाहीत",
         t3: "Android 8.0+",
+        dlLabel: "अ‍ॅप डाउनलोड",
         st1: "मॅप केलेले खित्ते",
         st2: "जिल्हा ऑफिस",
         st3: "भाषा + व्हॉईस",
+        updTitle: "प्रवासापूर्वी महत्त्वाची सूचना (12–14 जानेवारी)",
+        updDesc: "प्रवासापूर्वी एकदा या पेजवर नवीन अपडेट तपासा आणि इंटरनेट सुरू करून अ‍ॅप उघडा, जेणेकरून ग्राउंडचा ताजा नकाशा व रस्ते सेव्ह होतील.",
         featEyebrow: "ग्राउंडसाठी खास",
         featTitle: "नेटवर्कशिवाय लागणाऱ्या सर्व सुविधा",
         f1Title: "अचूक ऑफलाइन नकाशा व खित्ता सर्च",
-        f1Desc: "1 ते 1,694 मधील कोणताही खित्ता नंबर, 23 जिल्हा ऑफिस, तश्कील, उलमा, कर्नाटक, गोवा आणि वझू खाना ऑफलाइन शोधा.",
+        f1Desc: "1 ते 1,693 मधील कोणताही खित्ता नंबर, 23 जिल्हा ऑफिस, तश्कील, उलमा, कर्नाटक, गोवा आणि वझू खाना ऑफलाइन शोधा.",
         f2Title: "माझा टेंट आणि गाडी (पार्किंग) सेव्हर",
         f2Desc: "टेंट आणि पार्किंगमधील गाडीचे लोकेशन वेगवेगळे सेव्ह करा. 5 किमी दूर पार्किंगचाही अचूक रस्ता दाखवते.",
         f3Title: "पायी (Walk) व स्मार्ट गेट ड्राईव्ह मोड",
@@ -1373,13 +1566,16 @@
         t1: "100% آف لائن نقشہ",
         t2: "مفت خدمت • کوئی اشتہار نہیں",
         t3: "Android 8.0+",
+        dlLabel: "ایپ ڈاؤن لوڈز",
         st1: "کل خطے",
         st2: "ضلع آفس",
         st3: "زبانیں + آواز",
+        updTitle: "سفر سے پہلے ضروری اطلاع (12–14 جنوری)",
+        updDesc: "سفر سے پہلے ایک بار اس پیج پر نیا اپ ڈیٹ چیک کریں اور انٹرنیٹ آن کر کے ایپ کھول لیں، تاکہ گراؤنڈ کا تازہ نقشہ اور راستے سیو ہو جائیں۔",
         featEyebrow: "گراؤنڈ کے لیے خاص",
         featTitle: "بغیر موبائل نیٹ ورک ہر ضروری سہولت",
         f1Title: "مکمل آف لائن نقشہ اور خطہ سرچ",
-        f1Desc: "1 سے 1,694 تک کوئی بھی خطہ نمبر، 23 ضلع آفس، تشکیل، علماء، کرناٹک، گوا اور وضو خانہ بغیر انٹرنیٹ تلاش کریں۔",
+        f1Desc: "1 سے 1,693 تک کوئی بھی خطہ نمبر، 23 ضلع آفس، تشکیل، علماء، کرناٹک، گوا اور وضو خانہ بغیر انٹرنیٹ تلاش کریں۔",
         f2Title: "میرا ٹینٹ اور میری گاڑی (پارکنگ)",
         f2Desc: "اپنا ٹینٹ اور پارکنگ میں کھڑی گاڑی الگ الگ 1 ٹیپ میں محفوظ کریں۔ 5 کلومیٹر دور پارکنگ تک بھی سیدھا راستہ ملے گا۔",
         f3Title: "پیدل (Walk) اور اسمارٹ گیٹ ڈرائیو",
